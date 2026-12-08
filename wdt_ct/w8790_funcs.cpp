@@ -1040,6 +1040,8 @@ int wh_w8790_dev_read_parameters_get_checksum(WDT_DEV* pdev, W8790_PARAMETER_INF
 	}
 
 	UINT32 primary_parameter_size;
+	BYTE* primary_bin = NULL;
+
 	ret = wh_w8790_dev_set_block_access(pdev, W8790_PrimaryParameter, 0, &primary_parameter_size);
 	if (!ret) {
 		return 0;
@@ -1050,7 +1052,12 @@ int wh_w8790_dev_read_parameters_get_checksum(WDT_DEV* pdev, W8790_PARAMETER_INF
 		return 0;
 
 	}
-	BYTE* primary_bin;
+
+	if (primary_parameter_size == 0)
+	{
+		wh_printf("Primary parameter section is empty.\n");
+		return 0;
+	}
 
 	primary_bin = (BYTE*)calloc(primary_parameter_size, sizeof(BYTE));
 	if (!primary_bin)

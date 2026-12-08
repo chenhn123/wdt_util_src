@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed 
 - Resolved missing line breaks in error reporting.
-- Correct GetFeature report function pointer
+- Correct GetFeature report function pointer.
+- Fix paramter_size == 0 issue.
 
 ### Changed
 - Update README.md for the new Makefile.
